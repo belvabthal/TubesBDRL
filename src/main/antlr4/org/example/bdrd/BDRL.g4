@@ -45,7 +45,6 @@ COLON     : ':';
 COMMENT   : '#' ~[\r\n]* -> skip ;
 WS        : [ \t\r\n]+ -> skip ; // Abaikan spasi DAN newline
 
-// Aturan Umum (Paling "rakus", harus TERAKHIR)
 // Ini menangkap kata-kata, angka, dan string dalam tanda kutip
 TEXT
     : ( '"' ~["]* '"' )         // "string dalam kutip"

@@ -1,6 +1,3 @@
-# Ini adalah file spesifikasi untuk modul login
-# File ini akan dibaca oleh parser ANTLR kita
-
 Feature: Autentikasi Pengguna
     
     Scenario: Login berhasil

@@ -6,13 +6,13 @@ import org.example.bdrd.*;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.PrintWriter; // Impor PrintWriter untuk menulis file
+import java.io.PrintWriter;
 
 public class Main {
     public static void main(String[] args) throws IOException {
 
-        // --- TAHAP PARSING (SUDAH SELESAI) ---
-        String resourceName = "Login.feature";
+        // --- TAHAP PARSING ---
+        String resourceName = "Checkout.feature";
         ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
         InputStream inputStream = classLoader.getResourceAsStream(resourceName);
 
@@ -27,10 +27,9 @@ public class Main {
         BDRLParser parser = new BDRLParser(tokens);
         ParseTree tree = parser.program();
 
-        // (Opsional) Tetap cetak parse tree untuk debug
         // System.out.println("Parse Tree:\n" + tree.toStringTree(parser));
 
-        // --- TAHAP GENERASI (BARU) ---
+        // --- TAHAP GENERASI ---
 
         // 8. Buat instance Visitor Anda
         TestGeneratorVisitor visitor = new TestGeneratorVisitor();
@@ -41,7 +40,7 @@ public class Main {
         // 10. Dapatkan kode Java yang sudah jadi dari visitor
         String generatedJavaCode = visitor.getGeneratedJavaCode();
 
-        // 11. Dapatkan nama file yang disarankan (misal: "AutentikasiPenggunaTest")
+        // 11. Dapatkan nama file yang disarankan
         String outputFileName = visitor.getJavaClassName() + ".java";
 
         // 12. Tulis string ke file di root folder proyek

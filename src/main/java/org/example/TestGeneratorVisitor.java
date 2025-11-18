@@ -1,14 +1,10 @@
 package org.example;
 
-// Impor parser ANTLR Anda
 import org.example.bdrd.*;
-// Impor ini untuk mendapatkan teks dari token
 import org.antlr.v4.runtime.tree.TerminalNode;
-
 import java.util.stream.Collectors;
 
 /**
- * Ini adalah kelas inti dari proyek Anda.
  * Kelas ini 'mengunjungi' setiap node di Parse Tree dan membangun
  * string file Java sebagai hasilnya.
  */
@@ -42,7 +38,7 @@ public class TestGeneratorVisitor extends BDRLBaseVisitor<Void> {
         // 1. Ambil nama Fitur dari node 'textLine'
         String featureName = getTextFromTextLine(ctx.textLine());
 
-        // 2. Ubah menjadi nama Class (misal: AutentikasiPenggunaTest)
+        // 2. Ubah menjadi nama Class
         this.javaClassName = featureName.replaceAll("\\s+", "") + "Test";
 
         // 3. Mulai tulis kerangka class Java
@@ -68,7 +64,7 @@ public class TestGeneratorVisitor extends BDRLBaseVisitor<Void> {
         // 1. Ambil nama Skenario
         String scenarioName = getTextFromTextLine(ctx.textLine());
 
-        // 2. Ubah menjadi nama fungsi (misal: testLoginBerhasil)
+        // 2. Ubah menjadi nama fungsi
         String methodName = "test" + scenarioName.replaceAll("\\s+", "");
 
         // 3. Tulis kerangka method
